@@ -1,0 +1,43 @@
+{
+  "name": "@cross-device-superagent/acp-worker-context",
+  "version": "0.1.4",
+  "description": "Superagent Worker provider for local ACP v1 agents",
+  "license": "Apache-2.0",
+  "author": "r-earth-or",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/r-earth-or/acp-worker-context.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "files": [
+    "dist/worker-plugin.js",
+    "dist/THIRD_PARTY_LICENSES.txt",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:dsh": "npm run build && node --test test/dsh.integration.mjs"
+  },
+  "devDependencies": {
+    "@agentclientprotocol/sdk": "1.4.0",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  },
+  "superagent": {
+    "apiVersion": 1,
+    "minWorkerVersion": "0.3.0",
+    "id": "acp",
+    "entry": "dist/worker-plugin.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
