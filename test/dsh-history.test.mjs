@@ -24,7 +24,9 @@ const answer = value => ({
 const log = rows => rows.map(row => JSON.stringify(row) + "\n").join("");
 
 async function fixture(t) {
-  const home = realpathSync(mkdtempSync(path.join(tmpdir(), "dsh-history-")));
+  // Match fs.promises.realpath used when opening a workspace. Windows TEMP
+  // can contain an 8.3 alias, which produces a different DSH directory slug.
+  const home = realpathSync.native(mkdtempSync(path.join(tmpdir(), "dsh-history-")));
   const cwd = path.join(home, "中文 project");
   const previous = process.env.DSH_HOME;
   process.env.DSH_HOME = home;
